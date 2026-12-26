@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>URL Shortener</title>
+<style>body{font:17px/1.6 system-ui;background:#eef2ff;color:#172750;margin:0}main{max-width:600px;margin:12vh auto;padding:6vw}h1{font-size:clamp(38px,7vw,64px);letter-spacing:-2px;margin:12px 0}input,button{font:inherit;border:1px solid #bec9ef;border-radius:10px;padding:14px;box-sizing:border-box}input{width:100%}button{background:#354ac2;color:white;cursor:pointer;margin:16px 0}article{padding:18px;background:white;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}a{color:#253dbe}small{letter-spacing:2px}</style>
+<main><small>ANGULAR PROJECT / LOCAL DEMO</small><h1>URL Shortener</h1><p>Short links work in this browser profile until you clear site data. Open a link to preview its destination.</p>
+<form><input type="url" required placeholder="https://example.com/a-long-path" aria-label="Destination URL"><button>Shorten URL</button></form><section aria-live="polite"></section></main>
+<script>
+const field=document.querySelector('input');
+const results=document.querySelector('section');
+function preview(){
+ results.replaceChildren();
+ const key=location.hash.slice(1);
+ if(!key)return;
+ const destination=localStorage.getItem('url-'+key);
+ if(!destination||!/^https?:\/\//i.test(destination)){
+  results.textContent='Link unavailable in this browser.';
+  return;
+ }
+ const card=document.createElement('article');
+ const link=document.createElement('a');
+ link.href=destination;
+ link.textContent=destination;
+ link.rel='noreferrer';
+ const copy=document.createElement('button');
+ copy.textContent='Copy short link';
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);copy.textContent='Copied'}
+  catch{copy.textContent='Copy the address from your browser'}
+ };
+ card.append(location.href,document.createElement('br'),copy,document.createElement('br'),'Destination · ',link);
+ results.append(card);
+}
+document.querySelector('form').onsubmit=event=>{
+ event.preventDefault();
+ const url=new URL(field.value);
+ if(!['http:','https:'].includes(url.protocol)){
+  results.textContent='Use an HTTP or HTTPS address.';
+  return;
+ }
+ const key=crypto.randomUUID().slice(0,8);
+ try{localStorage.setItem('url-'+key,url.href);location.hash=key}
+ catch{results.textContent='Enable browser storage to create a link.'}
+};
+window.onhashchange=preview;
+preview();
+</script></html>
