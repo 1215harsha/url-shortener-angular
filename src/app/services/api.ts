@@ -1,24 +1,10 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-
-@Injectable({
-  providedIn: 'root'
-})
+export interface LinkRecord {shortUrl:string; destination:string; expires:number|null}
+@Injectable({providedIn:'root'})
 export class ApiService {
-
-  apiUrl = '/api';
-
-  constructor(private http: HttpClient) {}
-
-  shorten(url: string) {
-
-    return this.http.post(
-      `${this.apiUrl}/shorten`,
-      {
-        longUrl: url
-      }
-      
-    );
-    console.log('Your string here')
+  constructor(private http:HttpClient){}
+  shorten(longUrl:string,alias:string,days:number){
+    return this.http.post<LinkRecord>('/api/shorten',{longUrl,alias,days});
   }
 }

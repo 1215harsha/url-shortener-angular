@@ -1,62 +1,21 @@
-[Live URL Shortener](https://short-1215.vercel.app) — Angular with a Vercel function and private Blob storage. Build with npm run build -- --ssr=false --output-mode=static and serve the browser output alongside api/ and vercel.json. Configure BLOB_READ_WRITE_TOKEN and update the public origin in api/shorten.mjs for another deployment.
+# Linkfold
 
-# UrlShortenerFrontendAngular
+[Create a short link](https://short-1215.vercel.app/)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
+Turn an HTTP or HTTPS address into a shareable link. Choose an alias, set an expiry, or download a QR code as a PNG. Recent links stay in the current browser.
 
-## Development server
+## Try it
 
-To start a local development server, run:
+1. Paste a destination URL and select a one-day expiry.
+2. Open the result in a private window to check the redirect.
+3. Download the QR code or copy the link. Reusing the same alias returns a conflict.
 
-```bash
-ng serve
-```
+## Implementation
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The Angular client calls a Vercel function that validates the destination and saves a record in private Vercel Blob storage. Creation uses a conditional write to protect existing aliases. The redirect handler returns HTTP 302 for active links, 404 for unknown links and 410 for expired links. Older plain-text records remain readable.
 
-## Code scaffolding
+The client creates QR images locally. Clearing local history removes only the browser's list. Expired aliases stay reserved.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Build
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
+Use Node.js 24 and run `npm ci` followed by `npm run build -- --ssr=false --output-mode=static`. The browser assets are in `dist/url-shortener-frontend-Angular/browser`. Deploy with the root API and rewrite configuration. Connect a private Blob store and set the public origin in `api/shorten.mjs` for your own domain.

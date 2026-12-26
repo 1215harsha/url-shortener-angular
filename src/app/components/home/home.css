@@ -1,71 +1,14 @@
-.container {
-
-  height: 100vh;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: linear-gradient(
-    135deg,
-    #141e30,
-    #243b55
-  );
-}
-
-.card {
-
-  width: 400px;
-
-  padding: 30px;
-
-  border-radius: 20px;
-
-  background: rgba(255,255,255,0.1);
-
-  backdrop-filter: blur(10px);
-
-  text-align: center;
-
-  color: white;
-
-  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-}
-
-input {
-
-  width: 100%;
-
-  padding: 12px;
-
-  margin-top: 20px;
-
-  border-radius: 10px;
-
-  border: none;
-
-  outline: none;
-}
-
-button {
-
-  margin-top: 20px;
-
-  padding: 12px 20px;
-
-  border: none;
-
-  border-radius: 10px;
-
-  cursor: pointer;
-
-  font-weight: bold;
-}
-
-.result {
-  margin-top: 20px;
-}
-
-.error {
-  color: #ffb3b3;
-}
+header,.line,.fields{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{background:#123b33;color:white;padding:20px 6vw}header b{font-size:23px;letter-spacing:-1px}header span{color:#bfe3d3}
+main{max-width:850px;margin:8vh auto;padding:0 22px}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.08;letter-spacing:-.055em;font-weight:650}
+em{font-family:Georgia;font-weight:400;color:#26755b}
+form,article{background:#fff;padding:clamp(18px,4vw,32px);border:1px solid #dde3dc;border-radius:18px;box-shadow:0 6px 20px #153e3210}
+.fields{align-items:end;margin-top:16px}label{display:block;flex:1;min-width:150px;font-size:14px;font-weight:600}
+small,.target{color:#556c66;font-weight:400}
+input,select,button{padding:13px;border-radius:10px;border:1px solid #c6d2ca;background:white;color:inherit}
+input,select{display:block;width:100%;margin-top:7px;font-size:16px;font-weight:400;height:52px}
+button{padding:8px 14px;font-size:14px;font-weight:600}button:hover{background:#def5e4}
+.primary{background:#164c3c;color:white;padding:0 24px;height:52px;font-size:16px}.primary:hover{background:#21674e}
+article{margin-bottom:12px;overflow-wrap:anywhere}a{color:#14614d;font-weight:600}img{display:block;width:180px}.target{margin:10px 0}
+@media(max-width:600px){.primary{width:100%}main{margin:5vh auto}}

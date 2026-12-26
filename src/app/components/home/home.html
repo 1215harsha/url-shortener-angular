@@ -1,21 +1,19 @@
-<div class="container">
-  <div class="card">
-    <h1>URL Shortener</h1>
-
-    <input type="text" placeholder="Enter URL" [(ngModel)]="longUrl" />
-
-    <button (click)="shortenUrl()">
-      {{ loading ? 'Loading...' : 'Shorten URL' }}
-    </button>
-
-    <div *ngIf="shortUrl" class="result">
-      <a style="color:white" [href]="shortUrl">{{ shortUrl }}</a>
-
-      <button (click)="copyUrl()">Copy</button>
-    </div>
-
-    <p *ngIf="error" class="error">
-      {{ error }}
-    </p>
-  </div>
-</div>
+<header><b>↗ &nbsp; Linkfold</b><span>Link shortener</span></header>
+<main>
+<h1>Short links, <em>ready to share.</em></h1>
+<form (ngSubmit)="create()">
+<label>Destination URL<input type="url" name="url" maxlength="2048" [(ngModel)]="longUrl" required placeholder="https://example.com/your-long-link"></label>
+<div class="fields">
+<label>Custom alias <small>Optional</small><input name="alias" pattern="[a-zA-Z0-9\-]{4,32}" title="4–32 letters, numbers or hyphens" maxlength="32" [(ngModel)]="alias" placeholder="my-project"></label>
+<label>Expires<select name="days" [(ngModel)]="days"><option [ngValue]="0">Never</option><option [ngValue]="1">After 1 day</option><option [ngValue]="7">After 7 days</option><option [ngValue]="30">After 30 days</option></select></label>
+<button class="primary" [disabled]="busy()">{{busy()?'Creating…':'Shorten link ↗'}}</button>
+</div></form>
+<p role="status">{{message()}}</p>
+<section *ngIf="links().length"><div class="line"><h2>Recent links</h2><button (click)="save([])">Clear local history</button></div>
+<article *ngFor="let link of links()">
+<div class="line"><a [href]="link.shortUrl" target="_blank" rel="noopener">{{link.shortUrl}}</a>
+<div><button (click)="copy(link.shortUrl)">Copy</button> <button (click)="showQR(link.shortUrl)">QR code</button></div></div>
+<div class="target">{{link.destination}}</div><small *ngIf="link.expires">Expires {{link.expires | date:'medium'}}</small>
+<a *ngIf="selected()===link.shortUrl" [href]="qr()" download="linkfold.png"><img [src]="qr()" alt="QR code">Download PNG</a>
+</article></section>
+</main>

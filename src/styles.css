@@ -1,1 +1,1 @@
-/* You can add global styles to this file, and also import other style files */
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#142f2a;font:16px/1.5 system-ui}button,input,select{font:inherit}button,a{cursor:pointer}
