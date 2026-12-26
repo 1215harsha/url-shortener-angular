@@ -1,3 +1,5 @@
+[Live URL Shortener](https://short-1215.vercel.app) — Angular with a Vercel function and private Blob storage. Build with npm run build -- --ssr=false --output-mode=static and serve the browser output alongside api/ and vercel.json. Configure BLOB_READ_WRITE_TOKEN and update the public origin in api/shorten.mjs for another deployment.
+
 # UrlShortenerFrontendAngular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
@@ -57,3 +59,4 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+

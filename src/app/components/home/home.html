@@ -1,6 +1,6 @@
 <div class="container">
   <div class="card">
-    <h1>AWS URL Shortener</h1>
+    <h1>URL Shortener</h1>
 
     <input type="text" placeholder="Enter URL" [(ngModel)]="longUrl" />
 
@@ -9,7 +9,7 @@
     </button>
 
     <div *ngIf="shortUrl" class="result">
-      <p>{{ shortUrl }}</p>
+      <a style="color:white" [href]="shortUrl">{{ shortUrl }}</a>
 
       <button (click)="copyUrl()">Copy</button>
     </div>

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:id([a-f0-9]{12})",
+      "destination": "/api/shorten?id=:id"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api';
@@ -17,7 +17,7 @@ export class HomeComponent {
   loading = false;
   error = '';
 
-  constructor(private api: ApiService) {}
+  constructor(private api: ApiService, private view: ChangeDetectorRef) {}
 
   shortenUrl() {
 
@@ -30,12 +30,12 @@ export class HomeComponent {
 
       next: (res: any) => {
         this.shortUrl = res.shortUrl;
-        this.loading = false;
+        this.loading = false; this.view.markForCheck();
       },
 
       error: () => {
         this.error = 'Failed to shorten URL';
-        this.loading = false;
+        this.loading = false; this.view.markForCheck();
       }
 
     });

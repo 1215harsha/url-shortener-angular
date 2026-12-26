@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ApiService {
 
-  apiUrl = 'https://3dugqktl38.execute-api.us-east-1.amazonaws.com/dev';
+  apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 
